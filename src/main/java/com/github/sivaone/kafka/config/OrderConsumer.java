@@ -5,13 +5,13 @@ import com.github.sivaone.kafka.exception.RetryableException;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.kafka.annotation.BackOff;
 import org.springframework.kafka.annotation.DltHandler;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.annotation.RetryableTopic;
 import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
-import org.springframework.retry.annotation.Backoff;
 import org.springframework.stereotype.Component;
 
 import static org.springframework.kafka.retrytopic.SameIntervalTopicReuseStrategy.SINGLE_TOPIC;
@@ -38,7 +38,7 @@ public class OrderConsumer {
     @RetryableTopic(
             kafkaTemplate = "orderKafkaTemplate",
             attempts = "5",
-            backoff = @Backoff(delay = 120000L),
+            backOff = @BackOff(delay = 120000L),
             timeout = "60000",
             autoCreateTopics = "false",
             // numPartitions = "3",
